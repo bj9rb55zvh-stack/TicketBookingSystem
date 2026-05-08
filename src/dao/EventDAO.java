@@ -6,6 +6,7 @@ import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.sql.ResultSet;
 import java.sql.Statement;
+import javax.swing.table.DefaultTableModel;
 
 public class EventDAO {
 
@@ -78,6 +79,33 @@ public class EventDAO {
 
     } catch (SQLException e) {
         e.printStackTrace();
+        
     }
+}
+    public DefaultTableModel getEventTableModel() {
+    DefaultTableModel model = new DefaultTableModel(
+        new String[]{"ID", "Name", "Location", "Price"}, 0
+    );
+
+    String sql = "SELECT * FROM EVENTS";
+
+    try (Connection conn = DBConnection.getConnection();
+         Statement stmt = conn.createStatement();
+         ResultSet rs = stmt.executeQuery(sql)) {
+
+        while (rs.next()) {
+            model.addRow(new Object[]{
+                rs.getInt("ID"),
+                rs.getString("NAME"),
+                rs.getString("LOCATION"),
+                rs.getDouble("PRICE")
+            });
+        }
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+    }
+
+    return model;
 }
 }

@@ -1,6 +1,7 @@
 package service;
 
 import dao.EventDAO;
+import javax.swing.table.DefaultTableModel;
 
 public class EventService {
 
@@ -25,4 +26,8 @@ public class EventService {
     public void updateEventPrice(int id, double newPrice) {
         eventDAO.updateEventPrice(id, newPrice);
     }
+    
+    public DefaultTableModel getEventTableModel() {
+    return eventDAO.getEventTableModel();
+}
 }

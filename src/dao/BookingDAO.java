@@ -4,6 +4,10 @@ import database.DBConnection;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
+import javax.swing.table.DefaultTableModel;
+import java.sql.Statement;
+import java.sql.ResultSet;
+
 
 public class BookingDAO {
 
@@ -101,5 +105,31 @@ public class BookingDAO {
     }
 
     return result.toString();
+}
+    public DefaultTableModel getBookingTableModel() {
+    DefaultTableModel model = new DefaultTableModel(
+        new String[]{"ID", "Customer Name", "Event ID", "Status"}, 0
+    );
+
+    String sql = "SELECT * FROM BOOKINGS";
+
+    try (Connection conn = DBConnection.getConnection();
+         Statement stmt = conn.createStatement();
+         ResultSet rs = stmt.executeQuery(sql)) {
+
+        while (rs.next()) {
+            model.addRow(new Object[]{
+                rs.getInt("ID"),
+                rs.getString("CUSTOMER_NAME"),
+                rs.getInt("EVENT_ID"),
+                rs.getString("STATUS")
+            });
+        }
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+    }
+
+    return model;
 }
 }

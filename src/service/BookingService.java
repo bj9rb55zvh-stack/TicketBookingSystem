@@ -1,6 +1,7 @@
 package service;
 
 import dao.BookingDAO;
+import javax.swing.table.DefaultTableModel;
 
 public class BookingService {
 
@@ -25,4 +26,8 @@ public class BookingService {
     public String getTickets() {
         return bookingDAO.getTickets();
     }
+    
+    public DefaultTableModel getBookingTableModel() {
+    return bookingDAO.getBookingTableModel();
+}
 }

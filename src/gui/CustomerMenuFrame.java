@@ -112,12 +112,8 @@ public class CustomerMenuFrame extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-     service.EventService eventService = new service.EventService();
-String events = eventService.getAllEvents();
-
-javax.swing.JOptionPane.showMessageDialog(this, events);
-
-javax.swing.JOptionPane.showMessageDialog(this, events);
+    new ViewEventsFrame().setVisible(true);
+    this.dispose();
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jButton7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton7ActionPerformed
@@ -130,34 +126,9 @@ javax.swing.JOptionPane.showMessageDialog(this, events);
     }//GEN-LAST:event_jButton2ActionPerformed
 
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
-try {
+        new MakeBookingFrame().setVisible(true);
 
-        String customerName = javax.swing.JOptionPane.showInputDialog(this, "Enter your name:");
-
-        String eventIdText = javax.swing.JOptionPane.showInputDialog(this, "Enter event ID:");
-
-        if (customerName == null || eventIdText == null ||
-
-            customerName.isBlank() || eventIdText.isBlank()) {
-
-            javax.swing.JOptionPane.showMessageDialog(this, "Please fill in all fields.");
-
-            return;
-
-        }
-
-        int eventId = Integer.parseInt(eventIdText);
-
-       service.BookingService bookingService = new service.BookingService();
-bookingService.addBooking(customerName, eventId);
-
-        javax.swing.JOptionPane.showMessageDialog(this, "Booking created successfully.");
-
-    } catch (NumberFormatException e) {
-
-        javax.swing.JOptionPane.showMessageDialog(this, "Invalid event ID. Please enter a number.");
-
-    }
+    this.dispose();
     }//GEN-LAST:event_jButton3ActionPerformed
 
     private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
@@ -187,19 +158,14 @@ bookingService.cancelBooking(bookingId);
     }//GEN-LAST:event_jButton4ActionPerformed
 
     private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
-service.BookingService bookingService = new service.BookingService();
-String bookings = bookingService.getAllBookings();
+new ViewBookingsFrame().setVisible(true);
 
-javax.swing.JOptionPane.showMessageDialog(this, bookings);
-
-javax.swing.JOptionPane.showMessageDialog(this, bookings);
+    this.dispose();
     }//GEN-LAST:event_jButton5ActionPerformed
 
     private void jButton6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton6ActionPerformed
  service.BookingService bookingService = new service.BookingService();
 String tickets = bookingService.getTickets();
-
-javax.swing.JOptionPane.showMessageDialog(this, tickets);
 
 javax.swing.JOptionPane.showMessageDialog(this, tickets);
     }//GEN-LAST:event_jButton6ActionPerformed

@@ -1,5 +1,8 @@
 ----------------------------------------------------------------
-Sat May 09 15:22:10 NZST 2026D001 : [0] The Apache Software Foundation - Apache Derby - 10.17.1.0 - (1913217), [1] a816c00e-019e-0ac1-c023-000005c60750, [2] /Users/seongwon/NetBeansProjects/TicketBookingSystem/TicketBookingDB, [3] jdk.internal.loader.ClassLoaders$AppClassLoader@4aa298b7, [4] file:/Users/seongwon/Downloads/db-derby-10.17.1.0-bin/lib/derby.jar
+Sat May 09 15:27:25 NZST 2026:
+ 클래스 로더 jdk.internal.loader.ClassLoaders$AppClassLoader@7a8c5397이(가) 있는 데이터베이스 디렉토리 /Users/seongwon/NetBeansProjects/TicketBookingSystem/TicketBookingDB에서 
+ Derby 버전 The Apache Software Foundation - Apache Derby - 10.17.1.0 - (1913217): 인스턴스 a816c00e-019e-0ac6-90a6-0000071e0750 부팅 중 
+file:/Users/seongwon/Downloads/db-derby-10.17.1.0-bin/lib/derby.jar에서 로드됨
 java.vendor=Eclipse Adoptium
 java.runtime.version=25.0.2+10-LTS
 user.dir=/Users/seongwon/NetBeansProjects/TicketBookingSystem
@@ -7,4 +10,4 @@ os.name=Mac OS X
 os.arch=aarch64
 os.version=26.3.1
 derby.system.home=null
-C005 : [0] 
+데이터베이스 클래스 로더가 시작됨 - derby.database.classpath=''

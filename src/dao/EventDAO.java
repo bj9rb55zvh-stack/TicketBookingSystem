@@ -10,8 +10,8 @@ import javax.swing.table.DefaultTableModel;
 
 public class EventDAO {
 
-    public void addEvent(String name, String location, double price) {
-        String sql = "INSERT INTO EVENTS (NAME, LOCATION, PRICE) VALUES (?, ?, ?)";
+  public void addEvent(String name, String location, double price) {
+    String sql = "INSERT INTO EVENTS (NAME, LOCATION, PRICE) VALUES (?, ?, ?)";
 
         try (Connection conn = DBConnection.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -20,6 +20,8 @@ public class EventDAO {
             pstmt.setString(2, location);
             pstmt.setDouble(3, price);
             pstmt.executeUpdate();
+            
+            
 
         } catch (SQLException e) {
             e.printStackTrace();
@@ -84,7 +86,7 @@ public class EventDAO {
 }
     public DefaultTableModel getEventTableModel() {
     DefaultTableModel model = new DefaultTableModel(
-        new String[]{"ID", "Name", "Location", "Price"}, 0
+       new String[]{"ID", "Name",}, 0
     );
 
     String sql = "SELECT * FROM EVENTS";
@@ -97,8 +99,8 @@ public class EventDAO {
             model.addRow(new Object[]{
                 rs.getInt("ID"),
                 rs.getString("NAME"),
-                rs.getString("LOCATION"),
-                rs.getDouble("PRICE")
+               
+               
             });
         }
 
@@ -107,5 +109,31 @@ public class EventDAO {
     }
 
     return model;
+}
+    
+    public String getEventDetails(int id) {
+    String sql = "SELECT * FROM EVENTS WHERE ID = ?";
+
+    try (Connection conn = DBConnection.getConnection();
+         PreparedStatement pstmt = conn.prepareStatement(sql)) {
+
+        pstmt.setInt(1, id);
+
+        try (ResultSet rs = pstmt.executeQuery()) {
+            if (rs.next()) {
+                return "ID: " + rs.getInt("ID") +
+                       "\nName: " + rs.getString("NAME") +
+                       "\nLocation: " + rs.getString("LOCATION") +
+                       "\nPrice: $" + rs.getDouble("PRICE");
+                     
+                
+            }
+        }
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+    }
+
+    return "Event not found.";
 }
 }

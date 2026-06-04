@@ -40,21 +40,36 @@ public class CustomerMenuFrame extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         jButton1.setText("View Events");
+        jButton1.setMaximumSize(new java.awt.Dimension(113, 23));
+        jButton1.setMinimumSize(new java.awt.Dimension(113, 23));
+        jButton1.setPreferredSize(new java.awt.Dimension(113, 23));
         jButton1.addActionListener(this::jButton1ActionPerformed);
 
         jButton2.setText("View Event Details");
+        jButton2.setMaximumSize(new java.awt.Dimension(113, 23));
+        jButton2.setMinimumSize(new java.awt.Dimension(113, 23));
+        jButton2.setPreferredSize(new java.awt.Dimension(113, 23));
         jButton2.addActionListener(this::jButton2ActionPerformed);
 
         jButton3.setText("Make Booking");
         jButton3.addActionListener(this::jButton3ActionPerformed);
 
         jButton4.setText("Cancel Booking");
+        jButton4.setMaximumSize(new java.awt.Dimension(113, 23));
+        jButton4.setMinimumSize(new java.awt.Dimension(113, 23));
+        jButton4.setPreferredSize(new java.awt.Dimension(113, 23));
         jButton4.addActionListener(this::jButton4ActionPerformed);
 
         jButton5.setText("View Bookings");
+        jButton5.setMaximumSize(new java.awt.Dimension(113, 23));
+        jButton5.setMinimumSize(new java.awt.Dimension(113, 23));
+        jButton5.setPreferredSize(new java.awt.Dimension(113, 23));
         jButton5.addActionListener(this::jButton5ActionPerformed);
 
         jButton6.setText("View Tickets");
+        jButton6.setMaximumSize(new java.awt.Dimension(113, 23));
+        jButton6.setMinimumSize(new java.awt.Dimension(113, 23));
+        jButton6.setPreferredSize(new java.awt.Dimension(113, 23));
         jButton6.addActionListener(this::jButton6ActionPerformed);
 
         jButton7.setText("Back");
@@ -66,46 +81,51 @@ public class CustomerMenuFrame extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(96, Short.MAX_VALUE)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                        .addComponent(jButton2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jButton3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jButton5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jButton6, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jButton7, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 113, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel1))
-                        .addGap(8, 8, 8)))
-                .addGap(165, 165, 165))
             .addGroup(layout.createSequentialGroup()
-                .addGap(88, 88, 88)
-                .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 134, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(46, 46, 46)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(jButton2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(jButton5, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(jButton6, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(151, 151, 151)
+                        .addComponent(jLabel1))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(160, 160, 160)
+                        .addComponent(jButton7)))
+                .addContainerGap(58, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(14, 14, 14)
+                .addGap(31, 31, 31)
                 .addComponent(jLabel1)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jButton1)
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jButton2, javax.swing.GroupLayout.DEFAULT_SIZE, 44, Short.MAX_VALUE)
+                    .addComponent(jButton1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jButton2)
-                .addGap(12, 12, 12)
-                .addComponent(jButton3)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 22, Short.MAX_VALUE)
-                .addComponent(jButton4)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jButton4, javax.swing.GroupLayout.DEFAULT_SIZE, 42, Short.MAX_VALUE)
+                    .addComponent(jButton3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(18, 18, 18)
-                .addComponent(jButton5)
-                .addGap(18, 18, 18)
-                .addComponent(jButton6)
-                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jButton6, javax.swing.GroupLayout.DEFAULT_SIZE, 43, Short.MAX_VALUE)
+                    .addComponent(jButton5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(18, 26, Short.MAX_VALUE)
                 .addComponent(jButton7)
-                .addContainerGap())
+                .addGap(30, 30, 30))
         );
 
         pack();
@@ -122,7 +142,31 @@ public class CustomerMenuFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton7ActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-        javax.swing.JOptionPane.showMessageDialog(this, "This feature will be added later.");
+try {
+
+        String idText = javax.swing.JOptionPane.showInputDialog(this, "Enter event ID:");
+
+        if (idText == null || idText.isBlank()) {
+
+            javax.swing.JOptionPane.showMessageDialog(this, "Please enter an event ID.");
+
+            return;
+
+        }
+
+        int id = Integer.parseInt(idText);
+
+        service.EventService eventService = new service.EventService();
+
+        String details = eventService.getEventDetails(id);
+
+        javax.swing.JOptionPane.showMessageDialog(this, details);
+
+    } catch (NumberFormatException e) {
+
+        javax.swing.JOptionPane.showMessageDialog(this, "Invalid event ID. Please enter a number.");
+
+    }
     }//GEN-LAST:event_jButton2ActionPerformed
 
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
@@ -147,8 +191,13 @@ public class CustomerMenuFrame extends javax.swing.JFrame {
         int bookingId = Integer.parseInt(bookingIdText);
 
        service.BookingService bookingService = new service.BookingService();
-bookingService.cancelBooking(bookingId);
-        javax.swing.JOptionPane.showMessageDialog(this, "Booking cancelled successfully.");
+boolean cancelled = bookingService.cancelBooking(bookingId);
+
+if (cancelled) {
+    javax.swing.JOptionPane.showMessageDialog(this, "Booking cancelled successfully.");
+} else {
+    javax.swing.JOptionPane.showMessageDialog(this, "Booking ID not found.");
+}
 
     } catch (NumberFormatException e) {
 

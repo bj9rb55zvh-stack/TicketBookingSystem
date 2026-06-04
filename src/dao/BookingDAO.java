@@ -57,7 +57,7 @@ public class BookingDAO {
 
     return result.toString();
 }
-    public void cancelBooking(int bookingId) {
+public boolean cancelBooking(int bookingId) {
     String sql = "UPDATE BOOKINGS SET STATUS = ? WHERE ID = ?";
 
     try (Connection conn = DBConnection.getConnection();
@@ -65,11 +65,16 @@ public class BookingDAO {
 
         pstmt.setString(1, "CANCELLED");
         pstmt.setInt(2, bookingId);
-        pstmt.executeUpdate();
+
+        int rowsUpdated = pstmt.executeUpdate();
+
+        return rowsUpdated > 0;
 
     } catch (SQLException e) {
         e.printStackTrace();
     }
+
+    return false;
 }
     public String getTickets() {
     StringBuilder result = new StringBuilder();
@@ -131,5 +136,38 @@ public class BookingDAO {
     }
 
     return model;
+}
+    public String generateReport() {
+    String report = "Ticket Booking Report\n\n";
+
+    try (Connection conn = DBConnection.getConnection();
+         java.sql.Statement stmt = conn.createStatement()) {
+
+        java.sql.ResultSet rs1 = stmt.executeQuery("SELECT COUNT(*) FROM EVENTS");
+        if (rs1.next()) {
+            report += "Total Events: " + rs1.getInt(1) + "\n";
+        }
+
+        java.sql.ResultSet rs2 = stmt.executeQuery("SELECT COUNT(*) FROM BOOKINGS");
+        if (rs2.next()) {
+            report += "Total Bookings: " + rs2.getInt(1) + "\n";
+        }
+
+        java.sql.ResultSet rs3 = stmt.executeQuery("SELECT COUNT(*) FROM BOOKINGS WHERE STATUS = 'CONFIRMED'");
+        if (rs3.next()) {
+            report += "Confirmed Bookings: " + rs3.getInt(1) + "\n";
+        }
+
+        java.sql.ResultSet rs4 = stmt.executeQuery("SELECT COUNT(*) FROM BOOKINGS WHERE STATUS = 'CANCELLED'");
+        if (rs4.next()) {
+            report += "Cancelled Bookings: " + rs4.getInt(1) + "\n";
+        }
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+        return "Report could not be generated.";
+    }
+
+    return report;
 }
 }

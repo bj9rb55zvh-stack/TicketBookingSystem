@@ -12,12 +12,6 @@ public class DBConnection {
     }
 
     public static Connection getConnection() throws SQLException {
-        try {
-            Class.forName("org.apache.derby.jdbc.EmbeddedDriver");
-        } catch (ClassNotFoundException e) {
-            e.printStackTrace();
-        }
-
         return DriverManager.getConnection(URL);
     }
 }

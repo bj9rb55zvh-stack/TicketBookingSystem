@@ -17,6 +17,7 @@ public class DatabaseInitializer {
                     "NAME VARCHAR(100), " +
                     "LOCATION VARCHAR(100), " +
                     "PRICE DOUBLE)"
+                  
                 );
             } catch (SQLException e) {
                 

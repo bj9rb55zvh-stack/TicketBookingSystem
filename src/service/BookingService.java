@@ -19,9 +19,9 @@ public class BookingService {
         return bookingDAO.getAllBookings();
     }
 
-    public void cancelBooking(int bookingId) {
-        bookingDAO.cancelBooking(bookingId);
-    }
+    public boolean cancelBooking(int bookingId) {
+    return bookingDAO.cancelBooking(bookingId);
+}
 
     public String getTickets() {
         return bookingDAO.getTickets();
@@ -29,5 +29,8 @@ public class BookingService {
     
     public DefaultTableModel getBookingTableModel() {
     return bookingDAO.getBookingTableModel();
+}
+    public String generateReport() {
+    return bookingDAO.generateReport();
 }
 }

@@ -12,8 +12,8 @@ public class EventService {
     }
 
     public void addEvent(String name, String location, double price) {
-        eventDAO.addEvent(name, location, price);
-    }
+    eventDAO.addEvent(name, location, price);
+}
 
     public String getAllEvents() {
         return eventDAO.getAllEvents();
@@ -29,5 +29,10 @@ public class EventService {
     
     public DefaultTableModel getEventTableModel() {
     return eventDAO.getEventTableModel();
+    
+    
+}
+    public String getEventDetails(int id) {
+    return eventDAO.getEventDetails(id);
 }
 }
